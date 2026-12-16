@@ -9,7 +9,7 @@
 <meta name="description" content="¡Estás invitado al estreno! Valentín cumple 4 años. Sábado 17 de octubre.">
 <meta name="theme-color" content="#12337e">
 <meta property="og:title" content="Valentín cumple 4 · ¡Estás invitado al estreno!">
-<meta property="og:description" content="Sábado 17 de octubre · 15:00 a 18:00 hrs · Quincho del condominio">
+<meta property="og:description" content="Sábado 17 de octubre · 15:00 a 18:00 hrs">
 <meta property="og:image" content="https://jetsonchile-bit.github.io/cumple-valentin/video/v0.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,10 +384,11 @@ const CONFIG = {
   fecha: "Sábado 17 de octubre de 2026", fechaCorta: "Sábado 17 de octubre",
   hora: "15:00 a 18:00 hrs",
   calInicio: "20261017T150000", calFin: "20261017T180000",
-  lugar: "Quincho del condominio",
-  direccion: "Aurelio Andrade 4655",
-  nota: "Al llegar, regístrate en conserjería.",
-  mapa: "https://www.google.com/maps/search/?api=1&query=Aurelio+Andrade+4655%2C+Chile",
+  // La fiesta fue el 17-10-2026: se retiró el lugar y la dirección. Vacío = esa parte no se muestra.
+  lugar: "",
+  direccion: "",
+  nota: "",
+  mapa: "",
   vestimenta: "",          // ej. "¡Ven disfrazado de tu superhéroe favorito!" (vacío = no se muestra)
   whatsapp: "",            // con código de país, sin + (ej. 56912345678). Vacío = oculta el botón
   trailer: ["video/v0.mp4","video/v3.mp4","video/v1.mp4","video/v2.mp4","video/v4.mp4"],   // escenas de la portada, en orden
@@ -422,16 +423,19 @@ $('evCuando').textContent = 'Estreno · ' + CONFIG.fechaCorta + ' · ' + CONFIG.
 $('evFecha').textContent = CONFIG.fecha;
 $('evHora').textContent = CONFIG.hora;
 $('evLugar').textContent = CONFIG.lugar;
+$('evLugar').parentElement.hidden = !CONFIG.lugar;
 $('evDireccion').textContent = CONFIG.direccion;
+$('evDireccion').parentElement.hidden = !CONFIG.direccion;
 $('evNota').textContent = CONFIG.nota;
-$('evMapa').href = CONFIG.mapa;
-$('evFino').innerHTML = esc(CONFIG.fecha) + ' · ' + esc(CONFIG.hora) + '<br>' + esc(CONFIG.lugar) + ' · ' + esc(CONFIG.direccion);
+$('evNota').parentElement.hidden = !CONFIG.nota;
+if(CONFIG.mapa) $('evMapa').href = CONFIG.mapa; else $('evMapa').hidden = true;
+$('evFino').innerHTML = esc(CONFIG.fecha) + ' · ' + esc(CONFIG.hora) + (CONFIG.direccion ? '<br>' + esc(CONFIG.lugar) + ' · ' + esc(CONFIG.direccion) : '');
 if(CONFIG.vestimenta){ $('vestWrap').hidden=false; $('evVestimenta').textContent=CONFIG.vestimenta; }
 $('evCal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + '&text=' + encodeURIComponent('Cumpleaños de ' + CONFIG.nombre + ' 🦸')
   + '&dates=' + CONFIG.calInicio + '/' + CONFIG.calFin + '&ctz=America/Santiago'
-  + '&location=' + encodeURIComponent(CONFIG.lugar + ', ' + CONFIG.direccion)
-  + '&details=' + encodeURIComponent(CONFIG.nota);
+  + (CONFIG.direccion ? '&location=' + encodeURIComponent(CONFIG.lugar + ', ' + CONFIG.direccion) : '')
+  + (CONFIG.nota ? '&details=' + encodeURIComponent(CONFIG.nota) : '');
 
 /* ---- música de superhéroes (tema original): arranca al primer toque o al deslizar ---- */
 (function(){
